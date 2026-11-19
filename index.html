@@ -35,7 +35,6 @@
       <a href="#inicio" class="hover:bg-white/20 px-3 py-2 rounded-xl transition">Inicio</a>
       <a href="#nosotros" class="hover:bg-white/20 px-3 py-2 rounded-xl transition">Nosotros</a>
       <a href="#galeria" class="hover:bg-white/20 px-3 py-2 rounded-xl transition">Galería</a>
-      <a href="#contacto" class="hover:bg-white/20 px-3 py-2 rounded-xl transition">Contacto</a>
       
       <!-- NUEVO BOTÓN ACERCA DE (DESKTOP) -->
       <a href="/pages/informativo/acerca.html" class="hover:bg-white/20 px-3 py-2 rounded-xl transition border border-white/30">Acerca de</a>
@@ -58,7 +57,6 @@
     <a href="#inicio" class="hover:bg-white/20 py-2 rounded-xl transition">Inicio</a>
     <a href="#nosotros" class="hover:bg-white/20 py-2 rounded-xl transition">Nosotros</a>
     <a href="#galeria" class="hover:bg-white/20 py-2 rounded-xl transition">Galería</a>
-    <a href="#contacto" class="hover:bg-white/20 py-2 rounded-xl transition">Contacto</a>
     
     <!-- NUEVO BOTÓN ACERCA DE (MOBILE) -->
     <a href="/pages/informativo/acerca.html" class="hover:bg-white/20 py-2 rounded-xl transition">Acerca de</a>
@@ -88,58 +86,50 @@
   </p>
 </section>
 
-<!-- ===== GALERÍA PRO ===== -->
-<section id="galeria" class="py-20 px-4">
-  <h2 class="text-3xl font-extrabold text-gray-700 mb-2">Galería del Sistema</h2>
-  <p class="text-gray-600 mb-10 font-semibold">Conoce los módulos interactivos de nuestra interfaz</p>
+<!-- ===== GALER?A ===== -->
+<section id="galeria" class="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="galeriaTitulo">
+  <div class="mx-auto max-w-6xl rounded-3xl border border-white/80 bg-white/80 p-4 shadow-lg sm:p-8">
+    <header class="mb-6 text-left sm:flex sm:items-end sm:justify-between sm:gap-4">
+      <div>
+        <h2 id="galeriaTitulo" class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">PictoVoz en el aula</h2>
+        <p class="mt-2 text-slate-600">Demostraciones y actividades con pictogramas.</p>
+      </div>
+      <p id="galeriaTotal" class="mt-3 shrink-0 text-sm font-semibold text-green-800 sm:mt-0"></p>
+    </header>
 
-  <div class="relative flex justify-center items-center max-w-5xl mx-auto h-[360px] overflow-hidden bg-white/30 backdrop-blur-sm rounded-3xl border-2 border-green-300 shadow-inner px-2">
+    <ul id="galeriaFotos" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"></ul>
 
-    <!-- IZQUIERDA -->
-    <button id="prevBtn" class="absolute left-4 z-20 bg-white/80 backdrop-blur-md hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 border border-green-200">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"/>
-      </svg>
+    <button id="galeriaMas" type="button" class="mt-6 rounded-xl border border-green-200 bg-green-50 px-5 py-2.5 text-sm font-semibold text-green-900 hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+      Ver todas las fotos
     </button>
-
-    <!-- CARRUSEL -->
-    <div id="carousel" class="flex items-center gap-4 sm:gap-6 transition-all duration-700 ease-in-out"></div>
-
-    <!-- DERECHA -->
-    <button id="nextBtn" class="absolute right-4 z-20 bg-white/80 backdrop-blur-md hover:bg-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 border border-green-200">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/>
-      </svg>
-    </button>
-
   </div>
 </section>
 
-<!-- MODAL IMAGEN GRANDE -->
-<div id="modalImg" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[9999] p-4 transition-all backdrop-blur-sm animate-fade-in cursor-zoom-out">
-  <img id="imgGrande" class="max-w-full max-h-[85vh] rounded-3xl border-4 border-white shadow-2xl object-contain"/>
+<dialog id="galeriaVisor" aria-label="Visor de fotos" class="m-auto w-11/12 max-w-5xl rounded-2xl bg-slate-950 text-white shadow-2xl backdrop:bg-slate-950/80">
+  <div class="p-3 sm:p-5">
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <p id="galeriaPosicion" class="text-sm text-slate-300" aria-live="polite"></p>
+      <form method="dialog">
+        <button type="submit" autofocus class="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/15 focus-visible:outline">Cerrar <span aria-hidden="true">?</span></button>
+      </form>
+    </div>
+    <figure>
+      <img id="galeriaFotoGrande" alt="" class="mx-auto block max-h-[64dvh] w-full rounded-lg object-contain">
+      <figcaption id="galeriaDescripcion" class="mt-3 text-center text-sm text-slate-200"></figcaption>
+    </figure>
+    <div class="mt-4 flex justify-center gap-3">
+      <button id="galeriaAnterior" type="button" class="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 focus-visible:outline">Anterior</button>
+      <button id="galeriaSiguiente" type="button" class="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 focus-visible:outline">Siguiente</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="px-4">
+  <a href="/pages/informativo/acerca.html" class="inline-flex items-center justify-center gap-3 rounded-xl bg-green-700 px-6 py-3 text-center font-bold text-white shadow-md transition-colors hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700">
+    ¿Quieres saber más de nosotros?
+    <span aria-hidden="true">→</span>
+  </a>
 </div>
-
-<!-- ===== CONTACTO ===== -->
-<section id="contacto" class="py-12 px-6 bg-white rounded-3xl shadow-xl max-w-xl mx-auto border-4 border-green-200 mb-12">
-  <h2 class="text-3xl font-extrabold text-gray-700 mb-2">Contáctanos</h2>
-  <p class="text-gray-500 mb-6 font-semibold">¿Tienes dudas o necesitas soporte técnico con el sistema?</p>
-
-  <form id="contactForm" class="space-y-4">
-    <input type="text" name="name" placeholder="Tu nombre" required
-    class="w-full px-4 py-3 rounded-2xl border-2 border-green-300 focus:ring-4 focus:ring-green-300 outline-none text-lg font-medium text-gray-700 transition"/>
-
-    <input type="email" name="email" placeholder="Tu correo electrónico" required
-    class="w-full px-4 py-3 rounded-2xl border-2 border-green-300 focus:ring-4 focus:ring-green-300 outline-none text-lg font-medium text-gray-700 transition"/>
-
-    <textarea name="message" rows="4" placeholder="Escribe tu consulta aquí..." required
-    class="w-full px-4 py-3 rounded-2xl border-2 border-green-300 focus:ring-4 focus:ring-green-300 outline-none text-lg font-medium text-gray-700 transition resize-none"></textarea>
-
-    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-400 hover:scale-[1.02] text-white py-4 rounded-2xl font-black text-xl shadow-md transition-all mt-2">
-      Enviar Mensaje
-    </button>
-  </form>
-</section>
 
 <!-- ===== FOOTER ===== -->
 <footer class="bg-gray-700 text-white/80 py-6 mt-12 rounded-t-3xl font-bold shadow-2xl">
@@ -167,77 +157,105 @@ document.querySelectorAll("#mobileMenu a").forEach(link => {
 
 /* ===== IMÁGENES DEL CARRUSEL ===== */
 const imagenes = [
-  "https://picsum.photos/400?1",
-  "https://picsum.photos/400?2",
-  "https://picsum.photos/400?3",
-  "https://picsum.photos/400?4",
-  "https://picsum.photos/400?5",
-  "https://picsum.photos/400?6",
-  "https://picsum.photos/400?7"
+  { src: "images/galeria/jornada-01.jpg", alt: "Equipo de PictoVoz durante una actividad con una laptop" },
+  { src: "images/galeria/jornada-02.jpg", alt: "Estudiantes frente a la laptop de PictoVoz" },
+  { src: "images/galeria/jornada-03.jpg", alt: "Selección del pictograma de una manzana en la pantalla táctil" },
+  { src: "images/galeria/jornada-04.jpg", alt: "Actividad de selección del pictograma de una pizarra" },
+  { src: "images/galeria/jornada-05.jpg", alt: "Vista del aula durante la demostración de PictoVoz" },
+  { src: "images/galeria/jornada-06.jpg", alt: "Estudiante utilizando un minijuego en la laptop" },
+  { src: "images/galeria/jornada-07.jpg", alt: "Registro de observaciones durante una actividad con PictoVoz" },
+  { src: "images/galeria/jornada-08.jpg", alt: "Resultado del minijuego Encuentra al Intruso con pictogramas de alimentos" },
+  { src: "images/galeria/jornada-09.jpg", alt: "Minijuego Encuentra al Intruso en una laptop" },
+  { src: "images/galeria/jornada-10.jpg", alt: "Ejercicio para formar una oración con pictogramas" },
+  { src: "images/galeria/jornada-11.jpg", alt: "Demostración de Encuentra al Intruso con pictogramas de frutas" },
+  { src: "images/galeria/jornada-12.jpg", alt: "Actividad con pictogramas de animales y el puntero facial" },
+  { src: "images/galeria/jornada-13.jpg", alt: "Grupo de estudiantes observando una demostración en el aula" },
+  { src: "images/galeria/jornada-14.jpg", alt: "Demostración de un ejercicio de clasificación de alimentos" },
+  { src: "images/galeria/jornada-15.jpg", alt: "Estudiante levantando la mano durante la actividad" },
+  { src: "images/galeria/jornada-16.jpg", alt: "Acompañamiento a una estudiante mientras utiliza la laptop" },
+  { src: "images/galeria/jornada-17.jpg", alt: "Estudiante seleccionando pictogramas con el ratón" },
+  { src: "images/galeria/jornada-18.jpg", alt: "Práctica guiada de PictoVoz en una laptop" },
+  { src: "images/galeria/jornada-19.jpg", alt: "Ejercicio de formación de oraciones en la pantalla de la laptop" },
+  { src: "images/galeria/jornada-20.jpg", alt: "Actividad de clasificación de muebles del hogar" },
+  { src: "images/galeria/jornada-21.jpg", alt: "Demostración del pictograma de un carro en la pantalla táctil" },
+  { src: "images/galeria/jornada-22.jpg", alt: "Ejercicio de selección de pictogramas con el puntero facial" },
+  { src: "images/galeria/jornada-23.jpg", alt: "Grupo de estudiantes sentado en el aula" },
+  { src: "images/galeria/jornada-24.jpg", alt: "Estudiante practicando la selección de pictogramas con el ratón" },
+  { src: "images/galeria/jornada-25.jpg", alt: "Estudiante utilizando el ratón para navegar por un minijuego" },
+  { src: "images/galeria/jornada-26.jpg", alt: "Demostración junto a una pantalla táctil y una laptop" }
 ];
 
-let index = 0;
-const carousel = document.getElementById("carousel");
+const galeriaFotos = document.getElementById("galeriaFotos");
+const galeriaMas = document.getElementById("galeriaMas");
+const visor = document.getElementById("galeriaVisor");
+const fotoGrande = document.getElementById("galeriaFotoGrande");
+const descripcion = document.getElementById("galeriaDescripcion");
+const posicion = document.getElementById("galeriaPosicion");
+const fotosIniciales = 8;
+let fotoActiva = 0;
 
-/* ===== RENDER DEL CARRUSEL DINÁMICO ===== */
-function renderCarousel() {
-  const getIndex = (i) => (i + imagenes.length) % imagenes.length;
+document.getElementById("galeriaTotal").textContent = `${imagenes.length} fotos`;
 
-  const img2Left  = imagenes[getIndex(index - 2)];
-  const img1Left  = imagenes[getIndex(index - 1)];
-  const current   = imagenes[index];
-  const img1Right = imagenes[getIndex(index + 1)];
-  const img2Right = imagenes[getIndex(index + 2)];
-
-  carousel.innerHTML = `
-    <img src="${img2Left}" class="img w-16 sm:w-24 opacity-10 scale-75 blur-[2px] rounded-2xl transition duration-500 cursor-pointer hidden sm:block"/>
-    <img src="${img1Left}" class="img w-24 sm:w-36 opacity-50 scale-90 rounded-2xl transition duration-500 cursor-pointer"/>
-    <img src="${current}" class="img w-48 sm:w-72 scale-105 rounded-3xl shadow-2xl border-4 border-green-400 transition duration-500 cursor-pointer z-10"/>
-    <img src="${img1Right}" class="img w-24 sm:w-36 opacity-50 scale-90 rounded-2xl transition duration-500 cursor-pointer"/>
-    <img src="${img2Right}" class="img w-16 sm:w-24 opacity-10 scale-75 blur-[2px] rounded-2xl transition duration-500 cursor-pointer hidden sm:block"/>
-  `;
-
-  activarClickImagen();
+function mostrarFoto(indice) {
+  fotoActiva = (indice + imagenes.length) % imagenes.length;
+  const foto = imagenes[fotoActiva];
+  fotoGrande.src = foto.src;
+  fotoGrande.alt = foto.alt;
+  descripcion.textContent = foto.alt;
+  posicion.textContent = `Foto ${fotoActiva + 1} de ${imagenes.length}`;
 }
 
-/* ===== CONTROLADORES DE NAVEGACIÓN ===== */
-document.getElementById("nextBtn").onclick = () => {
-  index = (index + 1) % imagenes.length;
-  renderCarousel();
-};
+function agregarMiniaturas(desde, hasta) {
+  const lote = document.createDocumentFragment();
 
-document.getElementById("prevBtn").onclick = () => {
-  index = (index - 1 + imagenes.length) % imagenes.length;
-  renderCarousel();
-};
+  imagenes.slice(desde, hasta).forEach((foto, indice) => {
+    const item = document.createElement("li");
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "group block w-full overflow-hidden rounded-xl bg-slate-100 shadow-sm ring-1 ring-slate-900/10 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700";
+    boton.setAttribute("aria-label", `Ampliar foto: ${foto.alt}`);
 
-/* ===== AUTOMATIZACIÓN DE AVANCE ===== */
-setInterval(() => {
-  index = (index + 1) % imagenes.length;
-  renderCarousel();
-}, 15000);
+    const miniatura = document.createElement("img");
+    miniatura.className = "block aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105";
+    miniatura.src = foto.src;
+    miniatura.alt = "";
+    miniatura.loading = "lazy";
+    miniatura.decoding = "async";
 
-/* ===== CONTROL DEL MODAL DE DETALLE ===== */
-const modal = document.getElementById("modalImg");
-const imgGrande = document.getElementById("imgGrande");
-
-function activarClickImagen() {
-  document.querySelectorAll(".img").forEach(img => {
-    img.onclick = () => {
-      imgGrande.src = img.src;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    };
+    boton.append(miniatura);
+    boton.addEventListener("click", () => {
+      mostrarFoto(desde + indice);
+      visor.showModal();
+    });
+    item.append(boton);
+    lote.append(item);
   });
+
+  galeriaFotos.append(lote);
 }
 
-modal.onclick = () => {
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
-};
+agregarMiniaturas(0, fotosIniciales);
 
-/* INICIALIZACIÓN */
-renderCarousel();
+galeriaMas.addEventListener("click", () => {
+  agregarMiniaturas(fotosIniciales, imagenes.length);
+  galeriaMas.hidden = true;
+  galeriaFotos.children[fotosIniciales].firstElementChild.focus();
+});
+
+document.getElementById("galeriaAnterior").addEventListener("click", () => mostrarFoto(fotoActiva - 1));
+document.getElementById("galeriaSiguiente").addEventListener("click", () => mostrarFoto(fotoActiva + 1));
+
+visor.addEventListener("keydown", (evento) => {
+  const avance = { ArrowLeft: -1, ArrowRight: 1 }[evento.key];
+  if (avance) {
+    evento.preventDefault();
+    mostrarFoto(fotoActiva + avance);
+  }
+});
+
+visor.addEventListener("click", (evento) => {
+  if (evento.target === visor) visor.close();
+});
 </script>
 
 </body>
