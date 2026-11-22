@@ -36,7 +36,7 @@
     </style>
 </head>
 
-<body id="body-context" class="font-sans bg-gradient-to-b from-green-100 to-blue-100 text-center min-h-screen h-screen overflow-hidden transition-colors duration-300 flex flex-col">
+<body id="body-context" class="font-sans bg-gradient-to-b from-green-100 to-blue-100 text-center min-h-screen transition-colors duration-300 flex flex-col">
 
 <nav id="navbar-context" class="bg-gradient-to-r from-green-500 to-green-400 shadow-xl rounded-b-3xl px-4 py-4 sticky top-0 z-50 transition-all duration-300 flex-none">
   <div class="flex justify-between items-center">
@@ -69,19 +69,19 @@
   </div>
 </nav>
 
-<main class="flex-1 grid grid-cols-1 md:grid-cols-4 p-4 gap-4 overflow-hidden min-h-0">
+<main class="flex-1 grid grid-cols-1 md:grid-cols-4 items-start p-3 sm:p-4 gap-4 min-w-0">
     
-    <div class="md:col-span-1 flex flex-row md:flex-col justify-center items-center gap-4 bg-white/40 backdrop-blur-sm p-3 rounded-3xl border border-white/40 shadow-lg flex-none md:h-full">
+    <div class="md:col-span-1 flex flex-wrap md:flex-col justify-center items-center gap-4 bg-white/40 backdrop-blur-sm p-3 rounded-3xl border border-white/40 shadow-lg flex-none">
         <div class="relative w-28 h-24 sm:w-36 sm:h-28 md:w-full md:max-w-[200px] md:aspect-video rounded-2xl border-4 border-green-400 overflow-hidden shadow-md bg-black flex-none">
             <video id="videoCam" class="w-full h-full object-cover" autoplay muted playsinline></video>
             <canvas id="canvasCam" class="absolute top-0 left-0 w-full h-full pointer-events-none"></canvas>
         </div>
-        <button id="btn-puntero" class="bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-2xl text-white font-bold shadow-md transition-all flex items-center gap-2 text-lg whitespace-nowrap">
+        <button id="btn-puntero" class="bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-2xl text-white font-bold shadow-md transition-all flex items-center gap-2 text-sm sm:text-base">
             🖱️ <span>Desactivar Puntero</span>
         </button>
     </div>
 
-    <div id="card-juego" class="md:col-span-3 bg-white rounded-3xl shadow-xl p-6 border-4 border-purple-300 flex flex-col justify-between overflow-hidden h-full min-h-0 transition-all duration-300">
+    <div id="card-juego" class="md:col-span-3 bg-white rounded-3xl shadow-xl min-w-0 p-3 sm:p-6 border-4 border-purple-300 flex flex-col gap-3 transition-all duration-300">
         
         <div class="flex-none">
             <h2 id="title-juego" class="text-xl sm:text-3xl font-extrabold text-purple-600 mb-2">🕵️‍♂️ ¡Encuentra al Intruso!</h2>
@@ -89,7 +89,7 @@
         </div>
 
         <div id="juego-inicio" class="flex-1 flex items-center justify-center">
-            <button id="btn-iniciar-juego" class="bg-gradient-to-r from-purple-500 to-indigo-500 hover:scale-105 text-white font-black text-xl sm:text-2xl px-12 py-5 rounded-3xl shadow-lg transition-all">
+            <button id="btn-iniciar-juego" class="bg-gradient-to-r from-purple-500 to-indigo-500 hover:scale-105 text-white font-black text-xl sm:text-2xl px-5 py-4 sm:px-12 sm:py-5 rounded-3xl shadow-lg transition-all">
                 🚀 ¡Empezar a Jugar!
             </button>
         </div>
@@ -101,11 +101,11 @@
                 </h3>
             </div>
 
-            <div id="juego-feedback" class="text-2xl font-bold h-8 my-2 flex items-center justify-center transition-all duration-300"></div>
+            <div id="juego-feedback" class="text-lg sm:text-2xl font-bold min-h-8 my-2 flex items-center justify-center transition-all duration-300"></div>
 
-            <div id="juego-opciones" class="flex-1 grid grid-cols-2 gap-4 items-center justify-center p-2 max-w-lg w-full mx-auto min-h-0 overflow-hidden"></div>
+            <div id="juego-opciones" class="grid grid-cols-2 gap-2 sm:gap-4 items-center p-1 sm:p-2 max-w-lg w-full mx-auto"></div>
 
-            <div class="flex justify-center gap-8 text-xl font-bold text-gray-700 border-t pt-4 flex-none">
+            <div class="flex justify-center flex-wrap gap-x-6 gap-y-2 text-base sm:text-xl font-bold text-gray-700 border-t pt-4 flex-none">
                 <p>✅ Aciertos: <span id="puntos-aciertos" class="text-green-500">0</span></p>
                 <p>⭐ Racha: <span id="puntos-racha" class="text-purple-500">0</span></p>
             </div>
@@ -118,6 +118,7 @@
 <script defer src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 
 <script type="module">
+import { detenerVoz, reproducirVoz, iniciarCamaraFacial } from "../compatibilidad.js";
 import { supabase } from '/pages/Login/supabase.js';
 
 /* ====================================================================
@@ -192,10 +193,10 @@ async function inicializarAutenticacionYEstilos() {
 
   if (cedulaInstitucional) {
     isInstitucional = true;
-    bodyContext.className = "font-sans bg-gradient-to-b from-blue-100 to-indigo-100 text-center min-h-screen h-screen overflow-hidden transition-colors duration-300 flex flex-col";
+    bodyContext.className = "font-sans bg-gradient-to-b from-blue-100 to-indigo-100 text-center min-h-screen transition-colors duration-300 flex flex-col";
     navbarContext.className = "bg-gradient-to-r from-blue-600 to-blue-400 shadow-xl rounded-b-3xl px-4 py-4 sticky top-0 z-50 transition-all duration-300 flex-none";
     lblBrandName.textContent = "PictoVoz Institucional";
-    cardJuego.className = "md:col-span-3 bg-white rounded-3xl shadow-xl p-6 border-4 border-blue-300 flex flex-col justify-between overflow-hidden h-full min-h-0";
+    cardJuego.className = "md:col-span-3 bg-white rounded-3xl shadow-xl min-w-0 p-3 sm:p-6 border-4 border-blue-300 flex flex-col gap-3";
     titleJuego.className = "text-xl sm:text-3xl font-extrabold text-blue-600 mb-2";
     bgPregunta.className = "bg-blue-100 rounded-2xl py-4 px-6 shadow-sm transition-all duration-300 inline-block mx-auto flex-none";
     videoCam.parentElement.className = "relative w-28 h-24 sm:w-36 sm:h-28 md:w-full md:max-w-[200px] md:aspect-video rounded-2xl border-4 border-blue-400 overflow-hidden shadow-md bg-black flex-none";
@@ -252,12 +253,12 @@ btnPuntero.onclick = () => {
     cursorVirtual.style.display = "block";
     videoCam.parentElement.style.display = "block";
     btnPuntero.querySelector('span').textContent = "Desactivar Puntero";
-    btnPuntero.className = "bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-2xl text-white font-bold shadow-md transition-all flex items-center gap-2 text-lg whitespace-nowrap";
+    btnPuntero.className = "bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-2xl text-white font-bold shadow-md transition-all flex items-center gap-2 text-sm sm:text-base";
   }else{
     cursorVirtual.style.display = "none";
     videoCam.parentElement.style.display = "none";
     btnPuntero.querySelector('span').textContent = "Activar Puntero";
-    btnPuntero.className = "bg-green-500 hover:bg-green-600 px-6 py-3 rounded-2xl text-white font-bold shadow-md transition-all flex items-center gap-2 text-lg whitespace-nowrap";
+    btnPuntero.className = "bg-green-500 hover:bg-green-600 px-6 py-3 rounded-2xl text-white font-bold shadow-md transition-all flex items-center gap-2 text-sm sm:text-base";
   }
 };
 
@@ -283,7 +284,7 @@ btnIniciarJuego.onclick = () => {
 
 async function generarRondaIntruso() {
     juegoFeedbackDiv.textContent = "";
-    juegoFeedbackDiv.className = "text-2xl font-bold mb-6 h-8 flex items-center justify-center";
+    juegoFeedbackDiv.className = "text-lg sm:text-2xl font-bold mb-4 min-h-8 flex items-center justify-center";
     juegoOpcionesDiv.innerHTML = "<p class='col-span-full text-center py-4 text-purple-600 font-bold animate-pulse text-lg'>Cargando Arasaac Seguro...</p>";
 
     const familiaActual = familiasSemanticas[Math.floor(Math.random() * familiasSemanticas.length)];
@@ -306,20 +307,22 @@ async function generarRondaIntruso() {
         { palabra: palabraIntrusaCorrecta, img: imgIntruso, esIntruso: true }
     ].sort(() => 0.5 - Math.random());
 
-    speechSynthesis.cancel();
-    speechSynthesis.speak(new SpeechSynthesisUtterance(`Busca el intruso en los ${familiaActual.nombre.toLowerCase()}`));
+    detenerVoz();
+    reproducirVoz(`Busca el intruso en los ${familiaActual.nombre.toLowerCase()}`);
 
     juegoOpcionesDiv.innerHTML = "";
     const claseBordeCard = isInstitucional ? 'border-blue-200' : 'border-purple-200';
 
     opcionesRonda.forEach(item => {
-        const card = document.createElement('div');
-        card.className = `bg-white rounded-3xl shadow-xl hover:scale-105 border-4 ${claseBordeCard} p-4 cursor-pointer transition-all flex flex-col items-center justify-center w-full h-full max-h-[150px] sm:max-h-[180px] aspect-square mx-auto min-h-0`;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `bg-white rounded-3xl shadow-xl hover:scale-105 border-4 ${claseBordeCard} p-4 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 transition-all flex flex-col items-center justify-center w-full max-w-[180px] aspect-square mx-auto min-h-0`;
         card.innerHTML = `
             <img src="${item.img}" data-palabra="${item.palabra}" class="w-[75%] h-[75%] object-contain min-h-0 flex-none pictograma-img">
             <span class="text-xs font-black text-gray-500 mt-1 uppercase truncate max-w-full">${item.palabra}</span>
         `;
         
+        card.setAttribute('aria-label', card.querySelector('img').dataset.palabra);
         card.onclick = () => verificarSeleccionIntruso(item.esIntruso, card);
         juegoOpcionesDiv.appendChild(card);
     });
@@ -327,7 +330,7 @@ async function generarRondaIntruso() {
 
 function verificarSeleccionIntruso(esIntruso, elementoCard) {
     if (!juegoActivo) return;
-    speechSynthesis.cancel();
+    detenerVoz();
 
     if (esIntruso) {
         aciertos++; rachaActual++;
@@ -335,8 +338,8 @@ function verificarSeleccionIntruso(esIntruso, elementoCard) {
 
         elementoCard.classList.add('animacion-correcto');
         juegoFeedbackDiv.textContent = `🎯 ¡Logrado! Es ${palabraIntrusaCorrecta.toUpperCase()} 🔍`;
-        juegoFeedbackDiv.className = "text-2xl font-bold mb-6 h-8 text-green-500 animate-fade-in flex items-center justify-center";
-        speechSynthesis.speak(new SpeechSynthesisUtterance(`¡Excelente! El intruso era ${palabraIntrusaCorrecta}`));
+        juegoFeedbackDiv.className = "text-lg sm:text-2xl font-bold mb-4 min-h-8 text-green-500 animate-fade-in flex items-center justify-center";
+        reproducirVoz(`¡Excelente! El intruso era ${palabraIntrusaCorrecta}`);
 
         ultimoElemento = null;
 
@@ -350,8 +353,8 @@ function verificarSeleccionIntruso(esIntruso, elementoCard) {
 
         elementoCard.classList.add('animacion-incorrecto');
         juegoFeedbackDiv.textContent = "💪 ¡Inténtalo otra vez! ¡Tú puedes!";
-        juegoFeedbackDiv.className = "text-2xl font-bold mb-6 h-8 text-orange-500 animate-fade-in flex items-center justify-center";
-        speechSynthesis.speak(new SpeechSynthesisUtterance("Inténtalo otra vez"));
+        juegoFeedbackDiv.className = "text-lg sm:text-2xl font-bold mb-4 min-h-8 text-orange-500 animate-fade-in flex items-center justify-center";
+        reproducirVoz("Inténtalo otra vez");
 
         setTimeout(() => { elementoCard.classList.remove('animacion-incorrecto'); }, 600);
     }
@@ -375,18 +378,12 @@ const TIEMPO_HOVER = 1200;
 const TIEMPO_COOLDOWN = 2500;
 const cooldownMap = new Map();
 
-const faceMesh = new FaceMesh({
-  locateFile: (file)=> `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`
+iniciarCamaraFacial(videoCam, onResults, () => {
+  if (punteroActivo) btnPuntero.click();
+  btnPuntero.disabled = true;
+  btnPuntero.classList.add("opacity-60", "cursor-not-allowed");
+  btnPuntero.textContent = "Puntero facial no disponible";
 });
-
-faceMesh.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.6, minTrackingConfidence: 0.6 });
-faceMesh.onResults(onResults);
-
-const camera = new Camera(videoCam, {
-  onFrame: async () => { await faceMesh.send({ image: videoCam }); },
-  width: 640, height: 480
-});
-camera.start();
 
 function onResults(results){
   canvasElement.width = videoCam.videoWidth;
