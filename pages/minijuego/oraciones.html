@@ -73,23 +73,23 @@
   </div>
 </nav>
 
-<section class="mt-6 px-4 flex justify-center">
+<section class="mt-3 sm:mt-6 px-4 flex justify-center">
     <button id="btn-puntero" class="bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-2xl text-white font-bold shadow-md transition-all flex items-center gap-2 text-lg">
         🖱️ <span>Desactivar Puntero</span>
     </button>
 </section>
 
-<div class="relative mx-auto mt-4 w-fit xl:fixed xl:top-20 xl:left-4 xl:z-40">
+<div class="relative mx-auto mt-2 sm:mt-4 w-fit xl:fixed xl:top-20 xl:left-4 xl:z-40">
   <div class="relative">
-    <video id="videoCam" class="rounded-2xl border-4 border-green-400 shadow-2xl w-28 h-24 sm:w-36 sm:h-28 md:w-44 md:h-32 object-cover bg-black" autoplay muted playsinline></video>
+    <video id="videoCam" class="rounded-2xl border-4 border-green-400 shadow-2xl w-24 h-16 sm:w-36 sm:h-28 md:w-44 md:h-32 object-cover bg-black" autoplay muted playsinline></video>
     <canvas id="canvasCam" class="absolute top-0 left-0 w-full h-full pointer-events-none"></canvas>
   </div>
 </div>
 
-<section id="seccion-juego" class="mt-8 mx-auto max-w-5xl px-4 pb-16">
+<section id="seccion-juego" class="mt-3 sm:mt-8 mx-auto max-w-5xl px-3 sm:px-4 pb-8 sm:pb-16">
     <div id="card-juego" class="bg-white rounded-3xl shadow-2xl p-3 sm:p-6 border-4 border-purple-300 transition-all duration-300">
         <h2 id="title-juego" class="text-2xl sm:text-4xl font-extrabold text-purple-600 mb-2">🎮 ¡A Jugar y Aprender Frases!</h2>
-        <p class="text-gray-600 mb-6 font-semibold">Completa las palabras de la oración usando el puntero facial o haciendo clic</p>
+        <p class="text-gray-600 mb-3 sm:mb-6 text-sm sm:text-base font-semibold">Completa las palabras de la oración usando el puntero facial o haciendo clic</p>
 
         <div id="juego-inicio" class="py-12">
             <button id="btn-iniciar-juego" class="bg-gradient-to-r from-purple-500 to-indigo-500 hover:scale-105 text-white font-black text-xl sm:text-2xl px-5 py-4 sm:px-12 sm:py-5 rounded-3xl shadow-lg transition-all">
@@ -98,14 +98,14 @@
         </div>
 
         <div id="juego-pantalla" class="hidden animate-fade-in">
-            <div id="bg-pregunta" class="bg-purple-100 rounded-2xl py-4 px-6 mb-8 inline-block shadow-sm transition-all duration-300">
+            <div id="bg-pregunta" class="bg-purple-100 rounded-2xl py-2 sm:py-4 px-3 sm:px-6 mb-2 sm:mb-8 inline-block shadow-sm transition-all duration-300">
                 <h3 class="text-xl md:text-2xl font-black text-purple-800">
                     Forma la oración: <span id="juego-pregunta" class="text-blue-600 underline uppercase">...</span>
                 </h3>
-                <button id="btn-leer-instruccion" type="button" class="mt-2 rounded-lg px-3 py-1 text-sm font-bold text-blue-700 underline hover:bg-white">Escuchar instrucción</button>
+                <button id="btn-leer-instruccion" type="button" class="mt-1 min-h-11 rounded-lg px-3 py-1 text-sm font-bold text-blue-700 underline hover:bg-white">Escuchar instrucción</button>
             </div>
 
-            <div class="space-y-8 max-w-3xl mx-auto">
+            <div class="space-y-2 sm:space-y-8 max-w-3xl mx-auto">
                 <div class="grid grid-cols-3 gap-1 sm:gap-4 bg-gray-50 p-1.5 sm:p-4 rounded-3xl border-2 border-dashed border-gray-300 items-center">
                     <div class="flex flex-col items-center gap-1">
                         <span id="label-bloque-1" class="text-xs font-bold text-purple-500 tracking-wider">PARTE 1</span>
@@ -123,7 +123,7 @@
 
                 <div id="juego-feedback" class="text-lg sm:text-2xl font-bold min-h-8 transition-all duration-300"></div>
 
-                <div id="juego-opciones" class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 p-2 sm:p-4 bg-purple-50/50 rounded-2xl"></div>
+                <div id="juego-opciones" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-4 p-1.5 sm:p-4 bg-purple-50/50 rounded-2xl"></div>
             </div>
 
             <div class="mt-8 flex justify-center flex-wrap gap-x-6 gap-y-2 text-base sm:text-xl font-bold text-gray-700">
@@ -373,8 +373,8 @@ async function inicializarAutenticacionYEstilos() {
     lblBrandName.textContent = "PictoVoz Institucional";
     cardJuego.className = "bg-white rounded-3xl shadow-2xl p-3 sm:p-6 border-4 border-blue-300 transition-all duration-300";
     titleJuego.className = "text-xl sm:text-3xl font-extrabold text-blue-600 mb-2";
-    bgPregunta.className = "bg-blue-100 rounded-2xl py-4 px-6 mb-8 inline-block shadow-sm transition-all duration-300";
-    videoCam.className = "rounded-2xl border-4 border-blue-400 shadow-2xl w-28 h-24 sm:w-36 sm:h-28 md:w-44 md:h-32 object-cover bg-black";
+    bgPregunta.className = "bg-blue-100 rounded-2xl py-2 sm:py-4 px-3 sm:px-6 mb-2 sm:mb-8 inline-block shadow-sm transition-all duration-300";
+    videoCam.className = "rounded-2xl border-4 border-blue-400 shadow-2xl w-24 h-16 sm:w-36 sm:h-28 md:w-44 md:h-32 object-cover bg-black";
 
     try {
       const { data: usuario, error } = await supabase
@@ -559,7 +559,7 @@ async function generarNuevaRondaOracion() {
 
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = `bg-white rounded-3xl shadow-xl hover:scale-105 border-4 ${claseBordeCard} p-3 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 transition-all flex flex-col items-center justify-center w-full aspect-square max-w-[140px] mx-auto text-center`;
+        card.className = `bg-white rounded-3xl shadow-xl hover:scale-105 border-4 ${claseBordeCard} p-1.5 sm:p-3 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 transition-all flex flex-col items-center justify-center w-full aspect-square max-w-[140px] mx-auto text-center`;
         card.innerHTML = `
             <img src="${item.img}" data-palabra="${item.palabra}" class="w-[70%] h-[70%] object-contain pictograma-img">
             <span class="text-[12px] font-black text-gray-600 mt-1 leading-tight break-words max-w-full">${textoMostrarTarjeta}</span>
