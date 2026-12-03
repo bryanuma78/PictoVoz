@@ -35,7 +35,7 @@
             40%, 80% { transform: translateX(8px); }
         }
     </style>
-    <link rel="stylesheet" href="./mobile.css">
+    <link rel="stylesheet" href="./layout.css">
 </head>
 
 <body id="body-context" class="font-sans bg-gradient-to-b from-green-100 to-blue-100 text-center min-h-screen transition-colors duration-300 flex flex-col">
@@ -106,7 +106,7 @@
 
             <div id="juego-feedback" class="text-lg sm:text-2xl font-bold min-h-8 my-2 flex items-center justify-center transition-all duration-300"></div>
 
-            <div id="juego-opciones" class="grid grid-cols-2 gap-2 sm:gap-4 items-center p-1 sm:p-2 max-w-lg w-full mx-auto"></div>
+            <div id="juego-opciones" class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 items-center p-1 sm:p-2 max-w-lg md:max-w-3xl w-full mx-auto"></div>
 
             <div class="flex justify-center flex-wrap gap-x-6 gap-y-2 text-base sm:text-xl font-bold text-gray-700 border-t pt-4 flex-none marcador-juego">
                 <p>✅ Aciertos: <span id="puntos-aciertos" class="text-green-500">0</span></p>
@@ -291,7 +291,7 @@ btnIniciarJuego.onclick = () => {
     juegoInicioDiv.classList.add('hidden');
     juegoPantallaDiv.classList.remove('hidden');
     document.body.setAttribute('data-ronda-abierta', '');
-    if (window.matchMedia('(max-width: 767px)').matches) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     juegoActivo = true;
     generarRondaIntruso();
 };

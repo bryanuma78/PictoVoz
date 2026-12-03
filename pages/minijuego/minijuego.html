@@ -35,7 +35,7 @@
             40%, 80% { transform: translateX(10px); }
         }
     </style>
-    <link rel="stylesheet" href="./mobile.css">
+    <link rel="stylesheet" href="./layout.css">
 </head>
 
 <body id="body-context" class="font-sans bg-gradient-to-b from-green-100 to-blue-100 text-center overflow-x-hidden min-h-screen transition-colors duration-300">
@@ -289,7 +289,7 @@ btnIniciarJuego.onclick = () => {
     juegoInicioDiv.classList.add('hidden');
     juegoPantallaDiv.classList.remove('hidden');
     document.body.setAttribute('data-ronda-abierta', '');
-    if (window.matchMedia('(max-width: 767px)').matches) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     juegoActivo = true;
     generarNuevaRonda();
 };

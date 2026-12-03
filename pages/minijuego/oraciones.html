@@ -38,7 +38,7 @@
             z-index: 40 !important;
         }
     </style>
-    <link rel="stylesheet" href="./mobile.css">
+    <link rel="stylesheet" href="./layout.css">
 </head>
 
 <body id="body-context" class="font-sans bg-gradient-to-b from-green-100 to-blue-100 text-center overflow-x-hidden min-h-screen transition-colors duration-300">
@@ -108,8 +108,8 @@
                 <button id="btn-leer-instruccion" type="button" class="mt-1 min-h-11 rounded-lg px-3 py-1 text-sm font-bold text-blue-700 underline hover:bg-white">Escuchar instrucción</button>
             </div>
 
-            <div class="space-y-2 sm:space-y-8 max-w-3xl mx-auto">
-                <div class="grid grid-cols-3 gap-1 sm:gap-4 bg-gray-50 p-1.5 sm:p-4 rounded-3xl border-2 border-dashed border-gray-300 items-center">
+            <div class="panel-oracion space-y-2 sm:space-y-8 max-w-3xl mx-auto">
+                <div class="pasos-oracion grid grid-cols-3 gap-1 sm:gap-4 bg-gray-50 p-1.5 sm:p-4 rounded-3xl border-2 border-dashed border-gray-300 items-center">
                     <div class="flex flex-col items-center gap-1">
                         <span id="label-bloque-1" class="text-xs font-bold text-purple-500 tracking-wider">PARTE 1</span>
                         <div id="slot-sujeto" class="w-full bg-white rounded-2xl border-2 border-gray-200 aspect-square flex items-center justify-center break-words p-0.5 sm:p-2 text-[10px] sm:text-xs font-bold text-gray-500 shadow-inner text-center">Inicio</div>
@@ -499,7 +499,7 @@ btnIniciarJuego.onclick = () => {
     juegoInicioDiv.classList.add('hidden');
     juegoPantallaDiv.classList.remove('hidden');
     document.body.setAttribute('data-ronda-abierta', '');
-    if (window.matchMedia('(max-width: 767px)').matches) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     juegoActivo = true;
     generarNuevaRondaOracion();
 };
