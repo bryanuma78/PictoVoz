@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" sizes="48x48" href="../../images/favicon.png">
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>PictoVoz - Teclado de Pictogramas</title>
@@ -70,6 +71,7 @@
         <button id="btn-editar" class="bg-yellow-400 hover:bg-yellow-500 px-5 py-2 rounded-2xl text-white font-bold w-full sm:w-auto shadow-md transition">✏️ Editar</button>
         <button id="btn-eliminar" class="bg-red-400 hover:bg-red-500 px-5 py-2 rounded-2xl text-white font-bold w-full sm:w-auto shadow-md transition">🗑️ Eliminar</button>
         <button id="btn-guardar" class="bg-purple-500 hover:bg-purple-600 px-5 py-2 rounded-2xl text-white font-bold w-full sm:w-auto shadow-md transition">💾 Guardar</button>
+        <button id="btn-activar-voz" type="button" class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-2xl text-white font-bold w-full sm:w-auto shadow-md transition">Activar voz</button>
         <button id="btn-puntero" class="bg-gray-600 hover:bg-gray-700 px-5 py-2 rounded-2xl text-white font-bold w-full sm:w-auto shadow-md transition">🖱️ Desactivar Puntero</button>
     </div>
 
@@ -352,6 +354,11 @@ btnGuardar.onclick=()=>{
   modoActual=null;
   renderizarPictogramas();
   mostrarMensajeModo("✅ Cambios guardados", "bg-green-500");
+};
+
+document.getElementById("btn-activar-voz").onclick = () => {
+  detenerVoz();
+  reproducirVoz("Voz de PictoVoz activada");
 };
 
 btnPuntero.onclick = ()=>{

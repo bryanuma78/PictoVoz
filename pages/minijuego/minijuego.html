@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" sizes="48x48" href="../../images/favicon.png">
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>PictoVoz - Minijuego de Selección</title>
@@ -96,8 +97,9 @@
         <div id="juego-pantalla" class="hidden animate-fade-in">
             <div id="bg-pregunta" class="bg-purple-100 rounded-2xl py-4 px-6 mb-8 inline-block shadow-sm transition-all duration-300">
                 <h3 class="text-xl md:text-3xl font-black text-purple-800">
-                    ¿Cuál es el pictograma de: <span id="juego-pregunta" class="text-blue-600 underline">...</span>?
+                    ¿Cuál es el pictograma de: <span id="juego-pregunta" class="text-blue-600 underline uppercase">...</span>?
                 </h3>
+                <button id="btn-leer-instruccion" type="button" class="mt-2 rounded-lg px-3 py-1 text-sm font-bold text-blue-700 underline hover:bg-white">Escuchar instrucción</button>
             </div>
 
             <div id="juego-feedback" class="text-lg sm:text-2xl font-bold mb-4 min-h-8 transition-all duration-300"></div>
@@ -271,6 +273,15 @@ async function buscarImagenEnArasaac(palabra) {
 /* =========================================
    🎮 LÓGICA OPERATIVA DEL MINIJUEGO DE SELECCIÓN DIRECTA
 ========================================= */
+const btnLeerInstruccion = document.getElementById("btn-leer-instruccion");
+
+function leerInstruccion() {
+    detenerVoz();
+    reproducirVoz(`¿Cuál es el pictograma de: ${juegoPreguntaSpan.textContent}?`);
+}
+
+btnLeerInstruccion.onclick = leerInstruccion;
+
 btnIniciarJuego.onclick = () => {
     juegoInicioDiv.classList.add('hidden');
     juegoPantallaDiv.classList.remove('hidden');
@@ -286,6 +297,10 @@ async function generarNuevaRonda() {
     // 1. Elegir 3 palabras al azar del pool independiente sin repetición
     const poolRonda = [...bolsaPalabrasJuego].sort(() => 0.5 - Math.random()).slice(0, 3);
     
+    const indiceCorrecto = Math.floor(Math.random() * poolRonda.length);
+    juegoPreguntaSpan.textContent = poolRonda[indiceCorrecto];
+    leerInstruccion();
+
     // 2. Traer las 3 imágenes correspondientes en paralelo desde la API externa
     const [img1, img2, img3] = await Promise.all([
         buscarImagenEnArasaac(poolRonda[0]),
@@ -300,11 +315,7 @@ async function generarNuevaRonda() {
     ];
 
     // Elegir cuál de las tres será la correcta de la ronda
-    opcionCorrecta = seleccionadas[Math.floor(Math.random() * seleccionadas.length)];
-    juegoPreguntaSpan.textContent = opcionCorrecta.palabra.toUpperCase();
-
-    detenerVoz();
-    reproducirVoz(`¿Cuál es el pictograma de: ${opcionCorrecta.palabra}?`);
+    opcionCorrecta = seleccionadas[indiceCorrecto];
 
     // Renderizar opciones en pantalla
     juegoOpcionesDiv.innerHTML = "";
@@ -425,12 +436,13 @@ function onResults(results){
 }
 
 function detectarHover(){
-  const elemento = document.elementFromPoint(suavizadoX, suavizadoY);
+  const objetivo = document.elementFromPoint(suavizadoX, suavizadoY);
+  const elemento = objetivo?.closest("#btn-leer-instruccion") || objetivo;
   if(!elemento) return;
 
   const esPictograma = elemento.tagName==="IMG" && elemento.closest("#juego-opciones");
 
-  if(!esPictograma){
+  if (!esPictograma && elemento !== btnLeerInstruccion){
     ultimoElemento=null;
     return;
   }

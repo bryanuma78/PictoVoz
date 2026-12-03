@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" sizes="48x48" href="../../images/favicon.png">
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>PictoVoz - Minijuego de Oraciones con Intérprete API</title>
@@ -99,8 +100,9 @@
         <div id="juego-pantalla" class="hidden animate-fade-in">
             <div id="bg-pregunta" class="bg-purple-100 rounded-2xl py-4 px-6 mb-8 inline-block shadow-sm transition-all duration-300">
                 <h3 class="text-xl md:text-2xl font-black text-purple-800">
-                    Forma la oración: <span id="juego-pregunta" class="text-blue-600 underline">...</span>
+                    Forma la oración: <span id="juego-pregunta" class="text-blue-600 underline uppercase">...</span>
                 </h3>
+                <button id="btn-leer-instruccion" type="button" class="mt-2 rounded-lg px-3 py-1 text-sm font-bold text-blue-700 underline hover:bg-white">Escuchar instrucción</button>
             </div>
 
             <div class="space-y-8 max-w-3xl mx-auto">
@@ -481,6 +483,15 @@ btnPuntero.onclick = () => {
 };
 
 /* OPERATIVA DEL JUEGO */
+const btnLeerInstruccion = document.getElementById("btn-leer-instruccion");
+
+function leerInstruccion() {
+    detenerVoz();
+    reproducirVoz(`Vamos a formar la frase: ${juegoPreguntaSpan.textContent}`);
+}
+
+btnLeerInstruccion.onclick = leerInstruccion;
+
 btnIniciarJuego.onclick = () => {
     juegoInicioDiv.classList.add('hidden');
     juegoPantallaDiv.classList.remove('hidden');
@@ -499,6 +510,10 @@ async function generarNuevaRondaOracion() {
     slotObjeto.textContent = "Complemento"; slotObjeto.className = "w-full bg-white rounded-2xl border-2 border-gray-200 aspect-square flex items-center justify-center break-words p-0.5 sm:p-2 text-[10px] sm:text-xs font-bold text-gray-500 shadow-inner text-center";
 
     const oracionElegida = bancoOraciones[Math.floor(Math.random() * bancoOraciones.length)];
+    const complemento = oracionElegida.b3 === "." ? "" : " " + oracionElegida.b3;
+    const fraseCompleta = `${oracionElegida.b1} ${oracionElegida.b2}${complemento}.`;
+    juegoPreguntaSpan.textContent = fraseCompleta;
+    leerInstruccion();
     
     const poolFiltrado = bancoOraciones.filter(o => o.b1 !== oracionElegida.b1);
     const distractor1 = poolFiltrado[Math.floor(Math.random() * poolFiltrado.length)];
@@ -513,24 +528,19 @@ async function generarNuevaRondaOracion() {
         buscarImagenEnArasaac(distractor1.b3)
     ]);
 
-    let complementoString = oracionElegida.b3 === "." ? "" : " " + oracionElegida.b3;
     datosRondaActual = {
         bloque1: { palabra: oracionElegida.b1, img: imgB1 },
         bloque2: { palabra: oracionElegida.b2, img: imgB2 },
         bloque3: { palabra: oracionElegida.b3, img: imgB3 },
-        fraseCompleta: `${oracionElegida.b1} ${oracionElegida.b2}${complementoString}.`
+        fraseCompleta
     };
 
     labelBloque1.textContent = obtenerPalabraLimpia(oracionElegida.b1).toUpperCase();
     labelBloque2.textContent = obtenerPalabraLimpia(oracionElegida.b2).toUpperCase();
     labelBloque3.textContent = obtenerPalabraLimpia(oracionElegida.b3).toUpperCase();
-    juegoPreguntaSpan.textContent = datosRondaActual.fraseCompleta.toUpperCase();
 
     // El avatar 3D gesticula la primera palabra clave al iniciar
     enviarTextoAIntérpreteAPI(oracionElegida.b1);
-
-    detenerVoz();
-    reproducirVoz(`Vamos a formar la frase: ${datosRondaActual.fraseCompleta}`);
 
     const opcionesMezcladas = [
         { palabra: oracionElegida.b1, img: imgB1, paso: 0, tipo: "b1" },
@@ -670,11 +680,12 @@ function onResults(results){
 }
 
 function detectarHover(){
-  const elemento = document.elementFromPoint(suavizadoX, suavizadoY);
+  const objetivo = document.elementFromPoint(suavizadoX, suavizadoY);
+  const elemento = objetivo?.closest("#btn-leer-instruccion") || objetivo;
   if(!elemento) return;
   const esPictograma = elemento.tagName==="IMG" && elemento.closest("#juego-opciones");
 
-  if(!esPictograma){ ultimoElemento=null; return; }
+  if (!esPictograma && elemento !== btnLeerInstruccion){ ultimoElemento=null; return; }
   if(elemento===ultimoElemento){
     if(Date.now() - hoverInicio > TIEMPO_HOVER){
       ejecutarClick(elemento); hoverInicio = Date.now() + 999999;

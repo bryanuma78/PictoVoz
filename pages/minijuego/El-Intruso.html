@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" sizes="48x48" href="../../images/favicon.png">
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>PictoVoz - El Intruso (Pantalla Única Seguro)</title>
@@ -97,8 +98,9 @@
         <div id="juego-pantalla" class="hidden flex-1 flex flex-col justify-between min-h-0 animate-fade-in pt-2">
             <div id="bg-pregunta" class="bg-purple-100 rounded-2xl py-4 px-6 shadow-sm transition-all duration-300 inline-block mx-auto flex-none">
                 <h3 class="text-lg md:text-2xl font-black text-purple-800">
-                    Familia de los: <span id="juego-pregunta" class="text-blue-600 underline">...</span>
+                    Familia de los: <span id="juego-pregunta" class="text-blue-600 underline capitalize">...</span>
                 </h3>
+                <button id="btn-leer-instruccion" type="button" class="mt-2 rounded-lg px-3 py-1 text-sm font-bold text-blue-700 underline hover:bg-white">Escuchar instrucción</button>
             </div>
 
             <div id="juego-feedback" class="text-lg sm:text-2xl font-bold min-h-8 my-2 flex items-center justify-center transition-all duration-300"></div>
@@ -275,6 +277,15 @@ menuBtn.onclick = () => { mobileMenu.classList.toggle('hidden'); mobileMenu.clas
 /* =========================================
    🕵️‍♂️ GENERADOR DE RONDAS
 ========================================= */
+const btnLeerInstruccion = document.getElementById("btn-leer-instruccion");
+
+function leerInstruccion() {
+    detenerVoz();
+    reproducirVoz(`Busca el intruso en los ${juegoPreguntaSpan.textContent}`);
+}
+
+btnLeerInstruccion.onclick = leerInstruccion;
+
 btnIniciarJuego.onclick = () => {
     juegoInicioDiv.classList.add('hidden');
     juegoPantallaDiv.classList.remove('hidden'); // 🌟 CORREGIDO: Llamada limpia al div correcto
@@ -288,7 +299,8 @@ async function generarRondaIntruso() {
     juegoOpcionesDiv.innerHTML = "<p class='col-span-full text-center py-4 text-purple-600 font-bold animate-pulse text-lg'>Cargando Arasaac Seguro...</p>";
 
     const familiaActual = familiasSemanticas[Math.floor(Math.random() * familiasSemanticas.length)];
-    juegoPreguntaSpan.textContent = familiaActual.nombre;
+    juegoPreguntaSpan.textContent = familiaActual.nombre.toLowerCase();
+    leerInstruccion();
 
     const correctasElegidas = [...familiaActual.correctas].sort(() => 0.5 - Math.random()).slice(0, 3);
     palabraIntrusaCorrecta = familiaActual.intruso;
@@ -306,9 +318,6 @@ async function generarRondaIntruso() {
         { palabra: correctasElegidas[2], img: img3, esIntruso: false },
         { palabra: palabraIntrusaCorrecta, img: imgIntruso, esIntruso: true }
     ].sort(() => 0.5 - Math.random());
-
-    detenerVoz();
-    reproducirVoz(`Busca el intruso en los ${familiaActual.nombre.toLowerCase()}`);
 
     juegoOpcionesDiv.innerHTML = "";
     const claseBordeCard = isInstitucional ? 'border-blue-200' : 'border-purple-200';
@@ -423,12 +432,13 @@ function onResults(results){
 }
 
 function detectarHover(){
-  const elemento = document.elementFromPoint(suavizadoX, suavizadoY);
+  const objetivo = document.elementFromPoint(suavizadoX, suavizadoY);
+  const elemento = objetivo?.closest("#btn-leer-instruccion") || objetivo;
   if(!elemento) return;
 
   const esPictograma = elemento.tagName==="IMG" && elemento.closest("#juego-opciones");
 
-  if(!esPictograma){
+  if (!esPictograma && elemento !== btnLeerInstruccion){
     ultimoElemento=null;
     return;
   }
